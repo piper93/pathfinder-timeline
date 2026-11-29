@@ -35,7 +35,7 @@ export const BLOODLORDS = [
     new Event("bl","Played board games with Blood Lord Kyril Vonth; Bask and Xanthos were caught in a Pharasmin attack at the Pallidium; Ginness, Shade, and Kiya investigated Nathnelma's Office; They learned of Nathnelma's likely involvement in the Graveclaw and her interest in Shadow Ash",4722,10,6),
     new Event("bl","Learned of the Graveclaw's mysterious patron; Ambushed and captured Nathnelma; Shade was killed by <i>Cloudkill</i>",4722,10,7),
     new Event("bl","Ginness started having nightmares",4722,10,22),
-    new Event("bl","Ginness' nightmares ended'",4722,10,30),
+    new Event("bl","Ginness' nightmares ended",4722,10,30),
     new Event("bl","Shade's mummification was completed",4722,11,4),
     new Event("bl","Contacted by Seldeg Bhedlis and asked to join him as he follows the newly-risen Iron Taviah's trail",4722,11,19),
     new Event("bl","Arrived at Iron Taviah's Shadow Cottage; Retreated from a young umbral dragon that had claimed the ground floor as their lair",4722,11,21),
