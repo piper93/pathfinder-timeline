@@ -63,3 +63,12 @@ Required metrics when work resumes:
 - [x] Add the four Hellbreakers character cards in alphabetical order with the supplied ancestry and class and existing portrait fallbacks.
 - [x] Add the four supplied square portraits to the character cards.
 - [ ] Add player-written summaries as supplied. Multi-campaign character membership remains future work.
+
+## Local Windows Campaign Editor
+
+- [x] Build the campaign picker and New Campaign form. New campaigns get an ID, colour, calendar, In Progress status and archive folders.
+- [ ] Review the executable and new campaign workflow before using it on the working archive.
+- [ ] Add the timeline editor with date precision and historical visibility controls.
+- [ ] Add the session editor with Important NPC references and a campaign completion action.
+- [ ] Add player character creation and NPC creation and editing, including hidden profiles.
+- [ ] Revisit Foundry import after a fuller export is available.

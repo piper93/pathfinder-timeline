@@ -1,4 +1,6 @@
-﻿export const CAMPAIGNS = [
+﻿import { MANAGED_CAMPAIGNS } from "./managed-campaigns.js";
+
+export const CAMPAIGNS = [
   {
     id: "aoa", icon: "fire", name: "Age of Ashes", status: "Complete",
     historicalEvents: [
@@ -102,5 +104,6 @@
       { id: "characters", name: "Player Characters", icon: "users" },
       { id: "npcs", name: "Important NPCs", icon: "user" }
     ]
-  }
+  },
+  ...MANAGED_CAMPAIGNS
 ];

@@ -1,1 +1,4 @@
 node_modules/
+.campaign-editor/bin/
+js/.campaign-editor.lock
+js/.managed-campaigns-*.tmp

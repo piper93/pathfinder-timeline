@@ -64,7 +64,7 @@ export function showCampaignHub(campaign, events, sectionUrls, activeSection) {
   const campaignSymbol = document.getElementById("hub-symbol");
   campaignSymbol.className = "fa fa-" + campaign.icon;
   void setTimelineFavicon(campaignSymbol);
-  document.body.style.setProperty("--campaign-accent", "var(--" + campaign.id + ")");
+  document.body.style.setProperty("--campaign-accent", campaign.colour ?? "var(--" + campaign.id + ")");
   header.hidden = false;
 
   for (const [label, value, icon] of entries) {
