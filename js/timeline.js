@@ -4,7 +4,7 @@ import { sessionsFor, sessionUrl, showPreviousSession, showSessionNotes } from "
 import { setTimelineFavicon, showCampaignHub } from "./campaign-hub.js";
 import { MONTHS, displayGolarionDate } from "./golarion-calendar.js";
 
-import { EVENTS, CHARACTERS } from "./campaigns.js";
+import { EVENTS, CHARACTERS, HISTORICAL_EVENTS } from "./campaigns.js";
 import { CAMPAIGNS } from "./campaign-catalogue.js";
 
 
@@ -82,7 +82,9 @@ function getTimeline(events, calendar) {
      for (const event of events) {
        const contextClass = event.historical ? " historical-event" : "";
        const label = event.historical ? '<img class="historical-event-icon" src="img/scroll.svg" alt="Historical context" title="Historical context">' : "";
-       string += `<div class="event-block ${event.tag}${contextClass}"><h2>${event.name}${label}</h2></div>`;
+       const colour = CAMPAIGNS.find(entry => entry.id === event.tag)?.colour;
+       const accent = !event.historical && /^#[0-9a-f]{6}$/i.test(colour) ? ` style="border-color: ${colour}"` : "";
+       string += `<div class="event-block ${event.tag}${contextClass}"${accent}><h2>${event.name}${label}</h2></div>`;
      }
      string += `</div>
        </article>`
@@ -108,7 +110,7 @@ const campaign = CAMPAIGNS.find(entry => entry.id === requestedCampaign);
 const filter = campaign?.id ?? "all";
 
 const campaignEvents = campaign ? EVENTS.filter(event => event.tag === filter) : EVENTS;
-const historicalEvents = (campaign?.historicalEvents ?? [])
+const historicalEvents = HISTORICAL_EVENTS.filter(event => event.tag === campaign?.id)
   .filter(event => campaign.status === "Complete" || event.publicDuringPlay === true)
   .map(event => ({
     ...event,
@@ -119,15 +121,9 @@ const historicalEvents = (campaign?.historicalEvents ?? [])
   }));
 
 
-const sessions = campaign?.sections?.some(section => section.id === "sessions")
-  ? sessionsFor(campaign.id)
-  : [];
-const npcs = campaign?.sections?.some(section => section.id === "npcs")
-  ? npcsFor(campaign.id)
-  : [];
-const playerCharacters = campaign?.sections?.some(section => section.id === "characters")
-  ? playerCharactersFor(campaign.id)
-  : [];
+const sessions = campaign ? sessionsFor(campaign.id) : [];
+const npcs = campaign ? npcsFor(campaign.id) : [];
+const playerCharacters = campaign ? playerCharactersFor(campaign.id) : [];
 const sectionUrls = {
   characters: playerCharacters.length ? "index.html?" + new URLSearchParams({ campaign: campaign.id, view: "characters" }) : "",
   sessions: sessions.length ? sessionUrl(campaign.id) : "",

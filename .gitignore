@@ -1,1 +1,11 @@
-node_modules/
+﻿node_modules/
+.campaign-editor/bin/
+.campaign-editor/.campaign-editor.lock
+data/campaign-editor/.managed-campaigns-*.tmp
+data/campaign-editor/.managed-timeline-*.tmp
+js/.session-editor-*.tmp
+content/sessions/*/.session-editor-*.tmp
+data/campaign-editor/.session-editor-*.tmp
+content/characters/*/.session-editor-*.tmp
+img/*/.session-editor-*.tmp
+content/npcs/*/.session-editor-*.tmp

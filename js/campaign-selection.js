@@ -9,7 +9,7 @@ for (const campaign of CAMPAIGNS.filter(entry => !entry.hiddenFromSelection)) {
   const item = document.createElement("li");
   const link = document.createElement("a");
   link.className = "campaign-card";
-  link.style.setProperty("--campaign-accent", "var(--" + campaign.id + ")");
+  link.style.setProperty("--campaign-accent", campaign.colour ?? "var(--" + campaign.id + ")");
   link.href = "index.html?campaign=" + encodeURIComponent(campaign.id);
 
   const symbol = document.createElement("span");

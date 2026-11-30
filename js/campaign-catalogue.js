@@ -1,4 +1,7 @@
-﻿export const CAMPAIGNS = [
+﻿import { COMPLETED_CAMPAIGNS } from "../data/campaign-editor/completed-campaigns.js";
+import { MANAGED_CAMPAIGNS } from "../data/campaign-editor/managed-campaigns.js";
+
+export const CAMPAIGNS = [
   {
     id: "aoa", icon: "fire", name: "Age of Ashes", status: "Complete",
     historicalEvents: [
@@ -102,5 +105,8 @@
       { id: "characters", name: "Player Characters", icon: "users" },
       { id: "npcs", name: "Important NPCs", icon: "user" }
     ]
-  }
-];
+  },
+  ...MANAGED_CAMPAIGNS
+].map(campaign => COMPLETED_CAMPAIGNS.includes(campaign.id)
+  ? { ...campaign, status: "Complete" }
+  : campaign);

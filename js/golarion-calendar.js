@@ -17,7 +17,7 @@ function dateKey({ year, month, day }) {
   return year * 10000 + month * 100 + day;
 }
 
-const IMPERIAL_MONTHS = [
+export const IMPERIAL_MONTHS = [
   "Prima", "Snappe", "Anu", "Rusanne", "Farlong", "Sola",
   "Fletch", "Hazen", "Nuvar", "Shaldo", "Joya", "Kai"
 ];

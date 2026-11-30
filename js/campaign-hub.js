@@ -64,7 +64,7 @@ export function showCampaignHub(campaign, events, sectionUrls, activeSection) {
   const campaignSymbol = document.getElementById("hub-symbol");
   campaignSymbol.className = "fa fa-" + campaign.icon;
   void setTimelineFavicon(campaignSymbol);
-  document.body.style.setProperty("--campaign-accent", "var(--" + campaign.id + ")");
+  document.body.style.setProperty("--campaign-accent", campaign.colour ?? "var(--" + campaign.id + ")");
   header.hidden = false;
 
   for (const [label, value, icon] of entries) {
@@ -84,14 +84,24 @@ export function showCampaignHub(campaign, events, sectionUrls, activeSection) {
     description.textContent = value === "In progress" ? "In Progress" : value;
     details.append(term, description);
   }
-  if (campaign.sections?.length) {
+  const sections = [...(campaign.sections ?? [])];
+  if (sectionUrls.sessions && !sections.some(section => section.id === "sessions")) {
+    sections.unshift({ id: "sessions", name: "Session Notes", icon: "book" });
+  }
+  if (sectionUrls.characters && !sections.some(section => section.id === "characters")) {
+    sections.push({ id: "characters", name: "Player Characters", icon: "users" });
+  }
+  if (sectionUrls.npcs && !sections.some(section => section.id === "npcs")) {
+    sections.push({ id: "npcs", name: "Important NPCs", icon: "user" });
+  }
+  if (sections.length) {
     const menu = document.getElementById("hub-sections");
     const list = menu.querySelector("ul");
     const timeline = list.querySelector("a");
     timeline.href = "index.html?campaign=" + encodeURIComponent(campaign.id);
     if (activeSection) timeline.removeAttribute("aria-current");
 
-    for (const section of campaign.sections) {
+    for (const section of sections) {
       const item = document.createElement("li");
       const icon = document.createElement("span");
       icon.className = "fa fa-" + section.icon;
@@ -114,5 +124,5 @@ export function showCampaignHub(campaign, events, sectionUrls, activeSection) {
 
     menu.hidden = false;
   }
-  sidebar.hidden = details.childElementCount === 0 && !campaign.sections?.length;
+  sidebar.hidden = details.childElementCount === 0 && !sections.length;
 }

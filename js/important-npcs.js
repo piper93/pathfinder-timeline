@@ -37,6 +37,7 @@ export function showImportantNpcs(campaign, npcs, sessions) {
   const grid = element("div", "npc-grid");
   for (const npc of npcs) {
     const card = element("article", "npc-card");
+    card.id = "npc-" + npc.id;
     const header = element("header", "npc-card-header");
     if (npc.portrait) {
       const portrait = element("img", "npc-portrait");
