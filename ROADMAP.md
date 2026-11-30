@@ -66,9 +66,17 @@ Required metrics when work resumes:
 
 ## Local Windows Campaign Editor
 
+- [x] Add a Git review window with per-file diffs and separate user-confirmed commit and push actions.
+
+- [x] Apply the website dark palette to the editor and give the campaign picker a colour-accented header and action grid.
+
 - [x] Build the campaign picker and New Campaign form. New campaigns get an ID, colour, calendar, In Progress status and archive folders.
 - [ ] Review the executable and new campaign workflow before using it on the working archive.
-- [ ] Add the timeline editor with date precision and historical visibility controls.
-- [ ] Add the session editor with Important NPC references and a campaign completion action.
-- [ ] Add player character creation and NPC creation and editing, including hidden profiles.
+- [x] Add the timeline editor with date precision, historical visibility controls and editing existing entries.
+- [ ] Review the compiled timeline editor before the session editor checkpoint.
+- [x] Add the session editor for creating and editing Markdown notes, with a required play date and Important NPC references.
+- [x] Add a Final session of campaign checkbox to complete the campaign when its last session saves.
+- [ ] Once the Foundry chat extractor is ready, add an optional chat-export file picker to Add session and write the supported session statistics JSON. Keep the raw log outside the archive.
+- [x] Add player character creation and editing with separate portrait and banner token uploads.
+- [x] Add NPC creation and editing, including hidden profiles and a queue of Important NPC references without a profile.
 - [ ] Revisit Foundry import after a fuller export is available.

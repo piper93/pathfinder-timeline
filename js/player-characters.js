@@ -28,8 +28,8 @@ export function showPlayerCharacters(campaign, characters) {
   const grid = element("div", "player-character-grid");
   for (const character of characters) {
     const card = element("article", "player-character-card");
-    const portrait = character.portrait ?? CHARACTERS.find(entry =>
-      entry.tag === campaign.id && entry.name === character.rosterName
+    const portrait = character.portrait ?? character.token ?? CHARACTERS.find(entry =>
+      entry.tag === campaign.id && entry.name === (character.tokenName ?? character.rosterName)
     )?.image;
     if (portrait) {
       const image = element("img", "player-character-portrait");

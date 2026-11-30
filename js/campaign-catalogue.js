@@ -1,4 +1,5 @@
-﻿import { MANAGED_CAMPAIGNS } from "./managed-campaigns.js";
+﻿import { COMPLETED_CAMPAIGNS } from "../data/campaign-editor/completed-campaigns.js";
+import { MANAGED_CAMPAIGNS } from "../data/campaign-editor/managed-campaigns.js";
 
 export const CAMPAIGNS = [
   {
@@ -106,4 +107,6 @@ export const CAMPAIGNS = [
     ]
   },
   ...MANAGED_CAMPAIGNS
-];
+].map(campaign => COMPLETED_CAMPAIGNS.includes(campaign.id)
+  ? { ...campaign, status: "Complete" }
+  : campaign);

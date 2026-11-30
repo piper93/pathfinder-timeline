@@ -1,4 +1,5 @@
-﻿import { MONTHS } from "./golarion-calendar.js";
+﻿import { NPCS } from "./npc-data.js";
+import { MONTHS } from "./golarion-calendar.js";
 import { SESSIONS } from "./session-data.js";
 
 const arMonths = [
@@ -167,6 +168,18 @@ export function showSessionNotes(campaign, sessions, requestedSession) {
     const section = element("section", "", "session-field session-field-" + part.kind);
     const body = element("div", "", "session-prose");
     body.innerHTML = part.html;
+    if (part.kind === "people") {
+      const related = NPCS.filter(npc => npc.campaign === campaign.id && session.relatedNpcIds?.includes(npc.id));
+      if (related.length) {
+        const references = element("p", "Important NPCs: ");
+        const url = "index.html?" + new URLSearchParams({ campaign: campaign.id, view: "npcs" });
+        for (const [index, npc] of related.entries()) {
+          if (index) references.append(", ");
+          references.append(link(npc.name, url + "#npc-" + encodeURIComponent(npc.id)));
+        }
+        body.append(references);
+      }
+    }
     section.append(element("h3", part.heading), body);
     grid.append(section);
   }

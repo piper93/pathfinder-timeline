@@ -91,5 +91,5 @@ await buildProfiles("npcs", "npc-data.js", "NPCS", [
   "descriptor", "affiliation", "relationship", "lifeStatus", "portrait", "icon"
 ]);
 await buildProfiles("characters", "player-character-data.js", "PLAYER_CHARACTERS", [
-  "rosterName", "ancestry", "class", "portrait"
+  "rosterName", "tokenName", "ancestry", "class", "portrait", "token"
 ]);
