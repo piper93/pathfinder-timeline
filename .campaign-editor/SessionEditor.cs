@@ -150,6 +150,25 @@ internal sealed class SessionForm : Form
         npcs.Controls.Add(new Label { Text = "Important NPCs", AutoSize = true, Font = new Font(Font, FontStyle.Bold) });
         npcs.Controls.Add(new Label { Text = "Check people to link when their profiles are available.", AutoSize = true, MaximumSize = new Size(230, 0) });
         npcs.Controls.Add(people);
+        var foundryPath = new TextBox { Dock = DockStyle.Fill, ReadOnly = true, AccessibleName = "Optional Foundry text export" };
+        var chooseLog = new Button { Text = "Choose Foundry log…", AutoSize = true };
+        var clearLog = new Button { Text = "Clear", AutoSize = true, Enabled = false };
+        var foundry = new TableLayoutPanel { Dock = DockStyle.Fill, AutoSize = true, ColumnCount = 3, RowCount = 1 };
+        foundry.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 100));
+        foundry.ColumnStyles.Add(new ColumnStyle(SizeType.AutoSize));
+        foundry.ColumnStyles.Add(new ColumnStyle(SizeType.AutoSize));
+        foundry.Controls.Add(foundryPath);
+        foundry.Controls.Add(chooseLog);
+        foundry.Controls.Add(clearLog);
+        chooseLog.Click += delegate {
+            using (var picker = new OpenFileDialog { Filter = "Foundry text export (*.txt)|*.txt", CheckFileExists = true })
+            {
+                if (picker.ShowDialog(this) != DialogResult.OK) return;
+                foundryPath.Text = picker.FileName;
+                clearLog.Enabled = true;
+            }
+        };
+        clearLog.Click += delegate { foundryPath.Clear(); clearLog.Enabled = false; };
         var save = new Button { Text = "Save session", AutoSize = true };
         var cancel = new Button { Text = "Cancel", AutoSize = true, DialogResult = DialogResult.Cancel };
         var finalSession = new CheckBox { Text = "Final session of campaign", AutoSize = true,
@@ -173,7 +192,7 @@ internal sealed class SessionForm : Form
                     id = campaign.id, file = existing == null ? null : existing.file,
                     revision = existing == null ? null : existing.revision,
                     realDate = playDate.Value.ToString("yyyy-MM-dd", CultureInfo.InvariantCulture),
-                    markdown = markdown.Text, relatedNpcIds = related, finalSession = completing
+                    markdown = markdown.Text, relatedNpcIds = related, finalSession = completing, foundryLog = foundryPath.Text
                 });
                 if (completing) campaign.status = "Complete";
                 DialogResult = DialogResult.OK;
@@ -183,7 +202,7 @@ internal sealed class SessionForm : Form
                 MessageBox.Show(this, error.Message, "Session could not be saved", MessageBoxButtons.OK, MessageBoxIcon.Warning);
             }
         };
-        var layout = new TableLayoutPanel { Dock = DockStyle.Fill, Padding = new Padding(16), ColumnCount = 2, RowCount = 4 };
+        var layout = new TableLayoutPanel { Dock = DockStyle.Fill, Padding = new Padding(16), ColumnCount = 2, RowCount = 5 };
         layout.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 100));
         layout.ColumnStyles.Add(new ColumnStyle(SizeType.Absolute, 245));
         layout.RowStyles.Add(new RowStyle(SizeType.AutoSize));
@@ -195,7 +214,13 @@ internal sealed class SessionForm : Form
         layout.Controls.Add(new Label { Text = "Session Markdown · optional in-world date line goes below the title", AutoSize = true }, 0, 1);
         layout.Controls.Add(markdown, 0, 2);
         layout.Controls.Add(npcs, 1, 2);
-        layout.Controls.Add(buttons, 0, 3);
+        if (existing == null)
+        {
+            layout.RowStyles.Add(new RowStyle(SizeType.AutoSize));
+            layout.Controls.Add(foundry, 0, 3);
+            layout.SetColumnSpan(foundry, 2);
+        }
+        layout.Controls.Add(buttons, 0, existing == null ? 4 : 3);
         Controls.Add(layout);
         ArchiveTheme.Apply(this);
         CancelButton = cancel;

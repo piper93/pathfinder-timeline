@@ -43,18 +43,19 @@
 
 ### 4. Optional Foundry session statistics
 
-Statistics work is paused pending a better Foundry export. Earlier recaps can be published without statistics.
+Session 10 is the first party-only statistics sample. It records verified d20 faces, including explicit rerolls, and omits unsupported metrics. Earlier recaps can be published without statistics.
 
 Required metrics when work resumes:
 
 - Number of encounters across the session.
 - Party only: number of d20s rolled, natural 1s rolled and natural 20s rolled.
-- Party only: total damage done by party members, total damage taken by party members and total HP healed by party members. Attribute healing to its source rather than counting all healing received.
+- Party only: total damage done by party members, total damage taken by party members and total HP healed by party members. For plain-text exports, count applied damage to non-party recipients as party damage dealt without crediting an individual attacker. Attribute healing to its source rather than counting all healing received.
 - Keep enemies out of the party metrics. If the export cannot support a metric, omit it. Keep the Session 09 plain-text output as an extraction sample until the improved export and counting rules are reviewed.
 
 - [ ] Review a representative Foundry VTT export and define deterministic counting rules for dice-roll distributions, degrees of success, combat statistics, damage, healing and individual character breakdowns.
 - [ ] Define and validate a versioned JSON schema associated with each session Markdown file. Keep stable IDs and aggregatable measures for future campaign and character totals.
-- [ ] Automatically render available statistics on session pages. Hide the panel without data and omit individual missing metrics. Exclude party attendance and outstanding objectives.
+- [x] Render highest and lowest party d20 averages and session natural 1 and 20 totals when available.
+- [ ] Render the remaining supported statistics on session pages. Hide the panel without data and omit individual missing metrics. Exclude party attendance and outstanding objectives.
 - [x] Build a local text-export extractor and verify it against Hellbreakers Session 09. Run `node scripts/extract-foundry-stats.mjs "<chat-export.txt>" hb hb-09` to print JSON. The sample output is `content/sessions/hb/hb-09.stats.json`.
 - [ ] Review a structured export for explicitly linked degrees of success, attack and encounter data, applied damage sources, and named skill-check totals. The plain-text export supports roll-message counts, single-d20 face counts, and logged damage taken and healing received. Its damage messages identify recipients.
 
@@ -76,7 +77,7 @@ Required metrics when work resumes:
 - [ ] Review the compiled timeline editor before the session editor checkpoint.
 - [x] Add the session editor for creating and editing Markdown notes, with a required play date and Important NPC references.
 - [x] Add a Final session of campaign checkbox to complete the campaign when its last session saves.
-- [ ] Once the Foundry chat extractor is ready, add an optional chat-export file picker to Add session and write the supported session statistics JSON. Keep the raw log outside the archive.
+- [x] Add an optional Foundry text-export picker to Add session. Save the derived statistics JSON and rebuild the session panel without copying the raw log.
 - [x] Add player character creation and editing with separate portrait and banner token uploads.
 - [x] Add NPC creation and editing, including hidden profiles and a queue of Important NPC references without a profile.
 - [ ] Revisit Foundry import after a fuller export is available.

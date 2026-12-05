@@ -15,6 +15,37 @@ const sessions = [];
 const ids = new Set();
 const orders = new Set();
 
+async function readSessionStats(directory, campaign, sessionId) {
+  let source;
+  try {
+    source = await readFile(new URL(sessionId + ".stats.json", directory), "utf8");
+  } catch (error) {
+    if (error.code === "ENOENT") return undefined;
+    throw error;
+  }
+  const data = JSON.parse(source.replace(/^\uFEFF/, ""));
+  if (data.schemaVersion !== 2) return undefined;
+  if (data.campaign !== campaign || data.sessionId !== sessionId) {
+    throw new Error("Statistics do not match " + sessionId);
+  }
+
+  const averages = Object.values(data.characters ?? {}).flatMap(({ name, metrics }) => {
+    const faces = Object.entries(metrics.d20Faces ?? {});
+    const count = faces.reduce((sum, [, rolls]) => sum + rolls, 0);
+    const total = faces.reduce((sum, [face, rolls]) => sum + Number(face) * rolls, 0);
+    return count ? [{ name, average: total / count }] : [];
+  }).sort((first, second) => first.average - second.average);
+  function highlight(entry) {
+    if (!entry) return undefined;
+    return {
+      average: entry.average,
+      names: averages.filter(item => item.average === entry.average).map(item => item.name)
+    };
+  }
+  const { natural20s, natural1s, d20sRolled, damageDealt, damageTaken, hpHealed } = data.totals ?? {};
+  return { highest: highlight(averages.at(-1)), lowest: highlight(averages[0]), natural20s, natural1s, d20sRolled, damageDealt, damageTaken, hpHealed };
+}
+
 for (const campaign of await readdir(source, { withFileTypes: true })) {
   if (!campaign.isDirectory()) continue;
   const directory = new URL(campaign.name + "/", source);
@@ -49,7 +80,8 @@ for (const campaign of await readdir(source, { withFileTypes: true })) {
       heading, kind, html: markdown.renderer.render(tokens, markdown.options, environment)
     }));
     const { id, title, order, realDate, golarionStart, golarionEnd, relatedNpcIds } = data;
-    sessions.push({ id, campaign: data.campaign, title, order, realDate, golarionStart, golarionEnd, relatedNpcIds, body });
+    const statistics = await readSessionStats(directory, data.campaign, id);
+    sessions.push({ id, campaign: data.campaign, title, order, realDate, golarionStart, golarionEnd, relatedNpcIds, body, statistics });
   }
 }
 

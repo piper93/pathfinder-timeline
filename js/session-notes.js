@@ -105,6 +105,31 @@ export function showPreviousSession(campaign, session) {
   panel.hidden = false;
 }
 
+function sessionStats({ highest, lowest, natural20s, natural1s, d20sRolled, damageDealt, damageTaken, hpHealed } = {}) {
+  const entries = [
+    ["Highest Dice Avg", highest?.average.toFixed(2), highest?.names.join(", ")],
+    ["Lowest Dice Avg", lowest?.average.toFixed(2), lowest?.names.join(", ")],
+    ["Total Nat 20s", natural20s],
+    ["Total Nat 1s", natural1s],
+    ["Damage Dealt", damageDealt],
+    ["Damage Taken", damageTaken],
+    ["HP Healed", hpHealed],
+    ["Total d20s Rolled", d20sRolled]
+  ].filter(([, value]) => value != null);
+  if (!entries.length) return undefined;
+  const section = element("section", "", "session-field session-statistics");
+  const list = element("dl", "", "session-statistics-grid");
+  for (const [label, value, names] of entries) {
+    const item = element("div");
+    const result = element("dd", String(value));
+    if (names) result.append(element("small", names));
+    item.append(element("dt", label), result);
+    list.append(item);
+  }
+  section.append(element("h3", "Session Statistics"), list);
+  return section;
+}
+
 export function showSessionNotes(campaign, sessions, requestedSession) {
   const panel = document.getElementById("session-panel");
   const index = sessions.findIndex(session => session.id === requestedSession);
@@ -163,8 +188,11 @@ export function showSessionNotes(campaign, sessions, requestedSession) {
   }
   if (navigation.childElementCount) header.append(navigation);
   panel.append(header, dates(session));
+  const statistics = sessionStats(session.statistics);
   const grid = element("div", "", "session-sections");
-  for (const part of session.body) {
+  const statsPosition = session.body.findIndex(part => part.kind === "people" || part.kind === "places");
+  for (const [index, part] of session.body.entries()) {
+    if (statistics && index === statsPosition) grid.append(statistics);
     const section = element("section", "", "session-field session-field-" + part.kind);
     const body = element("div", "", "session-prose");
     body.innerHTML = part.html;
@@ -183,5 +211,6 @@ export function showSessionNotes(campaign, sessions, requestedSession) {
     section.append(element("h3", part.heading), body);
     grid.append(section);
   }
+  if (statistics && statsPosition === -1) grid.append(statistics);
   panel.append(grid);
 }

@@ -373,7 +373,7 @@ export const SESSIONS = [
   {
     "id": "hb-10",
     "campaign": "hb",
-    "title": "Into the Stagfall Caves",
+    "title": "Arriving to Elidir",
     "order": 10,
     "realDate": "2026-12-05",
     "golarionStart": {
@@ -411,6 +411,26 @@ export const SESSIONS = [
         "kind": "places",
         "html": "<ul>\n<li>Saringallow</li>\n<li>Elidir</li>\n</ul>\n"
       }
-    ]
+    ],
+    "statistics": {
+      "highest": {
+        "average": 13.571428571428571,
+        "names": [
+          "Maric"
+        ]
+      },
+      "lowest": {
+        "average": 8,
+        "names": [
+          "Zinx"
+        ]
+      },
+      "natural20s": 1,
+      "natural1s": 2,
+      "d20sRolled": 23,
+      "damageDealt": 130,
+      "damageTaken": 0,
+      "hpHealed": 0
+    }
   }
 ];

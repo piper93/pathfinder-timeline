@@ -5,7 +5,6 @@ import { CHARACTERS } from "../js/campaigns.js";
 
 const separator = /^-{10,}[ \t]*\r?$/m;
 const messageHeader = /^\[\d{1,2}\/\d{1,2}\/\d{4}, \d{1,2}:\d{2}:\d{2}(?: [AP]M)?\] (.+)$/i;
-const dieTerm = /\b[1-9]\d*d[1-9]\d*\b/i;
 const singleD20 = /^1d20(?:\s*[+-]\s*\d+)*$/i;
 const evaluatedD20 = /^(\d{1,2})(?:\s*[+-]\s*\d+)*$/;
 
@@ -13,22 +12,35 @@ function count(record, key, amount = 1) {
   record[key] = (record[key] ?? 0) + amount;
 }
 
-function recordRoll(stats, face) {
-  count(stats, "rollMessages");
-  if (face === undefined) return;
+function recordFace(stats, face) {
+  count(stats, "d20sRolled");
+  stats.natural1s ??= 0;
+  stats.natural20s ??= 0;
+  if (face === 1) stats.natural1s++;
+  if (face === 20) stats.natural20s++;
   stats.d20Faces ??= {};
   count(stats.d20Faces, face);
 }
 
-function parseRoll(lines) {
-  if (lines.length !== 2 || !/^-?\d+$/.test(lines[0])) return undefined;
-  const fields = lines[1].split("=").map(field => field.trim());
-  if (fields.length !== 3) return undefined;
-  const [formula, evaluated, total] = fields;
-  if (!dieTerm.test(formula) || !/^-?\d+$/.test(total) || Number(lines[0]) !== Number(total)) return undefined;
-  const natural = singleD20.test(formula) ? evaluated.match(evaluatedD20) : null;
-  const face = natural ? Number(natural[1]) : 0;
-  return { face: face >= 1 && face <= 20 ? face : undefined };
+function parseFaces(lines) {
+  if (lines.length < 2) return [];
+  const [formula, evaluated, total, ...extra] = lines.at(-1).split("=").map(field => field.trim());
+  if (extra.length || !singleD20.test(formula) || !/^-?\d+$/.test(total)) return [];
+  const face = Number(evaluated?.match(evaluatedD20)?.[1]);
+  if (!(face >= 1 && face <= 20)) return [];
+  if (lines.length === 2) return lines[0] === total ? [face] : [];
+
+  // Expanded reroll cards list each physical die before repeating the final result.
+  if ((lines.length - 1) % 3 !== 0 || lines.at(-2) !== total) return [];
+  const faces = [];
+  for (let index = 0; index < lines.length - 1; index += 3) {
+    const roll = /^1d20 (\d{1,2}) \1$/i.exec(lines[index + 1]);
+    const value = Number(roll?.[1]);
+    if (!singleD20.test(lines[index]) || !(value >= 1 && value <= 20)
+      || !/^-?\d+$/.test(lines[index + 2])) return [];
+    faces.push(value);
+  }
+  return faces.at(-1) === face ? faces : [];
 }
 
 export function extractFoundryStats(source, { campaign, sessionId }) {
@@ -55,27 +67,30 @@ export function extractFoundryStats(source, { campaign, sessionId }) {
     if (!match) continue;
     messages++;
 
-    const roll = parseRoll(lines);
-    if (roll) {
-      recordRoll(totals, roll.face);
+    const faces = parseFaces(lines);
+    if (faces.length) {
       const actor = statsFor(match[1]);
-      if (actor) recordRoll(actor.metrics, roll.face);
-      continue;
+      if (!actor) continue;
+      for (const face of faces) {
+        recordFace(totals, face);
+        recordFace(actor.metrics, face);
+      }
     }
 
-    // Foundry names the HP recipient in the application message.
-    if (lines.length !== 1) continue;
-    const applied = lines[0].match(/^(.+?) (takes|is healed for) (\d+) damage\.$/);
-    if (!applied) continue;
-    const [, name, operation, amount] = applied;
-    const metric = operation === "takes" ? "damageTaken" : "hpHealed";
-    count(totals, metric, Number(amount));
-    const recipient = statsFor(name);
-    if (recipient) count(recipient.metrics, metric, Number(amount));
+    // Treat damage to a non-party recipient as party damage dealt.
+    const damage = lines.length === 1 && /^(.+?) takes (\d+) damage\.$/.exec(lines[0]);
+    if (!damage) continue;
+    const recipient = statsFor(damage[1]);
+    if (!recipient) {
+      count(totals, "damageDealt", Number(damage[2]));
+      continue;
+    }
+    count(totals, "damageTaken", Number(damage[2]));
+    count(recipient.metrics, "damageTaken", Number(damage[2]));
   }
 
   if (!messages) throw new Error("No Foundry chat messages found in the expected text export format.");
-  return { schemaVersion: 1, campaign, sessionId, totals, characters };
+  return { schemaVersion: 2, campaign, sessionId, totals, characters };
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {

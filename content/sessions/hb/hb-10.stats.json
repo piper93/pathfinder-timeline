@@ -1,0 +1,101 @@
+﻿{
+  "schemaVersion": 2,
+  "campaign": "hb",
+  "sessionId": "hb-10",
+  "totals": {
+    "damageDealt": 130,
+    "damageTaken": 0,
+    "hpHealed": 0,
+    "d20sRolled": 23,
+    "natural1s": 2,
+    "natural20s": 1,
+    "d20Faces": {
+      "1": 2,
+      "3": 2,
+      "4": 1,
+      "7": 1,
+      "8": 2,
+      "11": 2,
+      "12": 1,
+      "13": 1,
+      "14": 3,
+      "15": 1,
+      "16": 1,
+      "17": 3,
+      "18": 1,
+      "19": 1,
+      "20": 1
+    }
+  },
+  "characters": {
+    "hb-velius": {
+      "name": "Velius",
+      "metrics": {
+        "damageTaken": 0,
+        "hpHealed": 0,
+        "d20sRolled": 9,
+        "natural1s": 0,
+        "natural20s": 1,
+        "d20Faces": {
+          "3": 1,
+          "7": 1,
+          "8": 1,
+          "11": 1,
+          "14": 2,
+          "15": 1,
+          "17": 1,
+          "20": 1
+        }
+      }
+    },
+    "hb-maric": {
+      "name": "Maric",
+      "metrics": {
+        "damageTaken": 0,
+        "hpHealed": 0,
+        "d20sRolled": 7,
+        "natural1s": 1,
+        "natural20s": 0,
+        "d20Faces": {
+          "1": 1,
+          "11": 1,
+          "14": 1,
+          "16": 1,
+          "17": 2,
+          "19": 1
+        }
+      }
+    },
+    "hb-zinx": {
+      "name": "Zinx",
+      "metrics": {
+        "damageTaken": 0,
+        "hpHealed": 0,
+        "d20sRolled": 3,
+        "natural1s": 0,
+        "natural20s": 0,
+        "d20Faces": {
+          "4": 1,
+          "8": 1,
+          "12": 1
+        }
+      }
+    },
+    "hb-delilah": {
+      "name": "Delilah",
+      "metrics": {
+        "damageTaken": 0,
+        "hpHealed": 0,
+        "d20sRolled": 4,
+        "natural1s": 1,
+        "natural20s": 0,
+        "d20Faces": {
+          "1": 1,
+          "3": 1,
+          "13": 1,
+          "18": 1
+        }
+      }
+    }
+  }
+}

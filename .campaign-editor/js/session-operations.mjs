@@ -1,4 +1,5 @@
-﻿import { createHash, randomUUID } from "node:crypto";
+﻿import { extractFoundryStats } from "../../scripts/extract-foundry-stats.mjs";
+import { createHash, randomUUID } from "node:crypto";
 import { mkdir, readFile, readdir, rename, unlink, writeFile } from "node:fs/promises";
 import matter from "gray-matter";
 import { CAMPAIGNS } from "../../js/campaign-catalogue.js";
@@ -137,9 +138,22 @@ export async function saveSession(input) {
     return { url, source: await readFile(url) };
   }));
   const source = matter.stringify(body.trim() + "\n", data);
+  const statsFile = new URL(sessionId + ".stats.json", directory);
+  let statistics;
+  if (input.foundryLog) {
+    if (current) throw new Error("Attach a Foundry log when creating a new session.");
+    const log = await readFile(input.foundryLog, "utf8");
+    statistics = extractFoundryStats(log, { campaign: id, sessionId });
+    if (!statistics.totals.d20sRolled) throw new Error("No recognised party d20 rolls were found in this export. Choose another file or clear the log.");
+  }
   if (current) await replaceFile(target, source);
   else await writeFile(target, source, { flag: "wx" });
+  let wroteStats = false;
   try {
+    if (statistics) {
+      await writeFile(statsFile, JSON.stringify(statistics, null, 2) + "\n", { flag: "wx" });
+      wroteStats = true;
+    }
     await import("../../scripts/build-sessions.mjs");
     if (completing) {
       const statusFile = new URL("data/campaign-editor/completed-campaigns.js", root);
@@ -147,6 +161,7 @@ export async function saveSession(input) {
         + JSON.stringify([...COMPLETED_CAMPAIGNS, id], null, 2) + ";\n");
     }
   } catch (error) {
+    if (wroteStats) await unlink(statsFile);
     if (current) await replaceFile(target, current.source);
     else await unlink(target);
     for (const backup of backups) await replaceFile(backup.url, backup.source);
