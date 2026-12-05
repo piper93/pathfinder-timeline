@@ -369,5 +369,48 @@ export const SESSIONS = [
         "html": "<ul>\n<li>Stagfall Caves</li>\n<li>Thorngrip</li>\n<li>Saringallow</li>\n<li>Hellbreakers Headquarters</li>\n</ul>\n"
       }
     ]
+  },
+  {
+    "id": "hb-10",
+    "campaign": "hb",
+    "title": "Into the Stagfall Caves",
+    "order": 10,
+    "realDate": "2026-12-05",
+    "golarionStart": {
+      "year": 4725,
+      "month": 12,
+      "day": 26
+    },
+    "golarionEnd": {
+      "year": 4725,
+      "month": 12,
+      "day": 29
+    },
+    "relatedNpcIds": [
+      "alceo-demetrias",
+      "phoebe-telimus"
+    ],
+    "body": [
+      {
+        "heading": "Session Recap",
+        "kind": "recap",
+        "html": "<p>Summoned to Elidir by the League's lieutenants, the party used disguises and deception to bypass the city's heightened security. After reaching the League's safe house, they were tasked with attending an upcoming gala and establishing a Hellbreakers League chapter in the capital.</p>\n"
+      },
+      {
+        "heading": "Key Events",
+        "kind": "events",
+        "html": "<ul>\n<li>The party received urgent instructions from the lieutenants to travel to Elidir, meet a contact at the Isgeri Circle and proceed to the League's safe house.</li>\n<li>Finding guards questioning everyone entering and leaving the city, Velius and Delilah posed as cousins whilst Maric and Zinx attempted to blend in with a travelling circus. Both groups successfully entered the city.</li>\n<li>At the Isgeri Circle, the party met their contact, Sarevial, who had been followed by suspicious guards. After knocking the guards unconscious, Sarevial discouraged Maric from killing them to avoid putting the army on high alert.</li>\n<li>At the safe house, Alceo and Phoebe revealed that their identities had been discovered and they could no longer operate openly. They tasked the party with meeting a Druman merchant, Quoster, at Hedvend's upcoming gala, requiring them to obtain invitations, costumes and an identifying pendant.</li>\n<li>Alceo and Phoebe also entrusted the party with establishing a Hellbreakers League chapter in Elidir, as they planned to leave the city on the day of the gala.</li>\n</ul>\n"
+      },
+      {
+        "heading": "People Encountered",
+        "kind": "people",
+        "html": "<ul>\n<li>Sarevial</li>\n<li>Alceo Demetrias</li>\n<li>Phoebe Telimus</li>\n</ul>\n"
+      },
+      {
+        "heading": "Places Visited",
+        "kind": "places",
+        "html": "<ul>\n<li>Saringallow</li>\n<li>Elidir</li>\n</ul>\n"
+      }
+    ]
   }
 ];
