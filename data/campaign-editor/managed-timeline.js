@@ -14,5 +14,13 @@ export const MANAGED_TIMELINE = [
     "month": 12,
     "day": 29,
     "key": "managed:8b12bb53-4e77-4a06-a400-4c235206c08b"
+  },
+  {
+    "tag": "hb",
+    "name": "After commissioning their gala costumes from The Silver Ribbon, the party were also able to convince the tax clerk, Orimos, to provide them with invitations.",
+    "year": 4725,
+    "month": 12,
+    "day": 30,
+    "key": "managed:a70ec384-8754-4610-9451-76aecae1c683"
   }
 ];

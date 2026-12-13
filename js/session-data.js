@@ -432,5 +432,63 @@ export const SESSIONS = [
       "damageTaken": 0,
       "hpHealed": 0
     }
+  },
+  {
+    "id": "hb-11",
+    "campaign": "hb",
+    "title": "Preparations and Pickpockets",
+    "order": 11,
+    "realDate": "2026-12-12",
+    "golarionStart": {
+      "year": 4725,
+      "month": 12,
+      "day": 30
+    },
+    "golarionEnd": {
+      "year": 4725,
+      "month": 12,
+      "day": 31
+    },
+    "body": [
+      {
+        "heading": "Session Recap",
+        "kind": "recap",
+        "html": "<p>The party secured invitations and commissioned costumes for Hedvend's upcoming gala, whilst building connections with the people of Elidir. Their attempt to retrieve the identifying pendant led them to investigate the Children's Charity, a thieves' guild operating from an orphanage.</p>\n"
+      },
+      {
+        "heading": "Key Events",
+        "kind": "events",
+        "html": "<ul>\n<li>The party visited the Silver Ribbon, where Reirsumli agreed to create their gala costumes, each reflecting their individual tastes and requirements.</li>\n<li>After helping a young goblin pickpocket named Ozney escape the city guards, the party offered her food, gold and future assistance, recruiting her to their cause. They later secured four gala invitations from Orimos at the Tax Office.</li>\n<li>The party rescued Padisco, a veteran of the Goblinblood Wars, after he was struck by a carriage. They provided him with healing, gold and an address should he require further assistance or have information to share.</li>\n<li>At the Love Sting printing house, the party defeated a goblin and an odvolos responsible for setting fire to the premises. The grateful owner, Ievis, attempted to retrieve their pendant, only to discover it had been stolen and replaced with a blue ribbon.</li>\n<li>Tracing the blue ribbon to the Children's Charity, the party investigated the House of Found Family. After triggering a trap and fighting several thieves, they discovered Father Kindness waiting upstairs and withdrew downstairs to consider their approach.</li>\n</ul>\n"
+      },
+      {
+        "heading": "People Encountered",
+        "kind": "people",
+        "html": "<ul>\n<li>Reirsumli Brightgate</li>\n<li>Ozney</li>\n<li>Padisco</li>\n<li>Ievis</li>\n<li>Father Kindness</li>\n</ul>\n"
+      },
+      {
+        "heading": "Places Visited",
+        "kind": "places",
+        "html": "<ul>\n<li>Elidir</li>\n<li>The Silver Ribbon</li>\n<li>Love Sting Printing House</li>\n<li>The House of Found Family</li>\n</ul>\n"
+      }
+    ],
+    "statistics": {
+      "highest": {
+        "average": 12,
+        "names": [
+          "Zinx"
+        ]
+      },
+      "lowest": {
+        "average": 9.357142857142858,
+        "names": [
+          "Maric"
+        ]
+      },
+      "natural20s": 4,
+      "natural1s": 1,
+      "d20sRolled": 76,
+      "damageDealt": 213,
+      "damageTaken": 114
+    }
   }
 ];
