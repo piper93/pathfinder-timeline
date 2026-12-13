@@ -463,7 +463,7 @@ export const SESSIONS = [
       {
         "heading": "People Encountered",
         "kind": "people",
-        "html": "<ul>\n<li>Reirsumli Brightgate</li>\n<li>Ozney</li>\n<li>Padisco</li>\n<li>Ievis</li>\n<li>Father Kindness</li>\n</ul>\n"
+        "html": "<ul>\n<li>Reirsumli Brightgate</li>\n<li>Ozney Cacklemouth</li>\n<li>Padisco</li>\n<li>Ievis</li>\n<li>Father Kindness</li>\n</ul>\n"
       },
       {
         "heading": "Places Visited",
