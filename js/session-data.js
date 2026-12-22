@@ -490,5 +490,66 @@ export const SESSIONS = [
       "damageDealt": 213,
       "damageTaken": 114
     }
+  },
+  {
+    "id": "hb-12",
+    "campaign": "hb",
+    "title": "A Night Among Nobles",
+    "order": 12,
+    "realDate": "2026-12-21",
+    "golarionStart": {
+      "year": 4725,
+      "month": 12,
+      "day": 31
+    },
+    "golarionEnd": {
+      "year": 4726,
+      "month": 1,
+      "day": 7
+    },
+    "relatedNpcIds": [
+      "ezio-gaeta",
+      "quoster-thistlewait"
+    ],
+    "body": [
+      {
+        "heading": "Session Recap",
+        "kind": "recap",
+        "html": "<p>The party recovered the stolen pendant and persuaded Father Kindness to join the Hellbreakers League. With their preparations complete, they attended Hedvend's gala, where they began gathering information on influential guests and made contact with Quoster.</p>\n"
+      },
+      {
+        "heading": "Key Events",
+        "kind": "events",
+        "html": "<ul>\n<li>Father Kindness negotiated an end to the fighting, agreeing to return the pendant in exchange for keeping the remaining stolen goods. After discussing his sympathies with the Hellbreakers' cause, the party convinced him to join the League.</li>\n<li>Whilst preparing for the gala, the party intervened when a daeodon charged a group of arrogant teenage boys. Delilah restrained the creature, whilst Maric agreed not to reveal that its owner had deliberately released it.</li>\n<li>The party collected their costumes from the Silver Ribbon after convincing a noble who wanted their outfits to look elsewhere. Maric subsequently attempted to prevent him from finding an alternative outfit.</li>\n<li>At Hedvend's gala, the party began mingling with influential guests, including Sastoli Brunc and Ezio Gaeta. They also participated in a game of Manticore, with Velius finishing third and Maric losing his 20 gp wager.</li>\n<li>Maric established contact with Quoster and identified his business-minded motivations. Meanwhile, Velius learned of Colonel Rithert's desire for military recognition, whilst Delilah and Zinx discovered Caeto's fondness for rural Isger and admiration for those willing to defend their opinions.</li>\n</ul>\n"
+      },
+      {
+        "heading": "People Encountered",
+        "kind": "people",
+        "html": "<ul>\n<li>Father Kindness</li>\n<li>Ambassador Vrig</li>\n<li>Sastoli Brunc</li>\n<li>Ezio Gaeta</li>\n<li>Rencelos Azri</li>\n<li>Colonel Rithert</li>\n<li>Quoster Thistlewait</li>\n<li>Caeto Vulaunex</li>\n</ul>\n"
+      },
+      {
+        "heading": "Places Visited",
+        "kind": "places",
+        "html": "<ul>\n<li>Elidir</li>\n<li>The House of Found Family</li>\n<li>The Silver Ribbon</li>\n<li>Reevesrest Manor</li>\n</ul>\n"
+      }
+    ],
+    "statistics": {
+      "highest": {
+        "average": 12.5,
+        "names": [
+          "Zinx"
+        ]
+      },
+      "lowest": {
+        "average": 9.333333333333334,
+        "names": [
+          "Velius"
+        ]
+      },
+      "natural20s": 1,
+      "natural1s": 2,
+      "d20sRolled": 53,
+      "damageDealt": 11
+    }
   }
 ];

@@ -22,5 +22,21 @@ export const MANAGED_TIMELINE = [
     "month": 12,
     "day": 30,
     "key": "managed:a70ec384-8754-4610-9451-76aecae1c683"
+  },
+  {
+    "tag": "hb",
+    "name": "The party tracked down Father Kindness and the Children's Charity in order to recover the stolen pendant. After learning of Father Kindness' intentions, they recruited him and his thieves into the Hellbreakers League",
+    "year": 4725,
+    "month": 12,
+    "day": 31,
+    "key": "managed:b5e2994d-a163-437f-9e6f-18246b8223a4"
+  },
+  {
+    "tag": "hb",
+    "name": "Hedevend's Gala began",
+    "year": 4726,
+    "month": 1,
+    "day": 7,
+    "key": "managed:c0bad302-d54a-436a-b153-48764e981ae8"
   }
 ];
