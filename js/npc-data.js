@@ -19,6 +19,15 @@ export const NPCS = [
     "html": "<p>Brakknap is a goblin oracle and elder of Thorngrip, a goblin community within the Chitterwood. He draws upon the wisdom of his ancestors and has established a friendship with the Hellbreakers League following the party's defeat of Viro Ahala.</p>\n"
   },
   {
+    "id": "caeto-vulaunex",
+    "campaign": "hb",
+    "name": "Caeto Vulaunex",
+    "descriptor": "Human Hellknight Paralictor",
+    "relationship": "Neutral",
+    "icon": "gavel",
+    "html": "<p>Caeto Vulaunex is a Hellknight Paralictor of the Order of the Godclaw. The party encountered him first at Wolfpoint Garrison, where he had already resolved the local troubles and expressed his appreciation for their interest in maintaining law and order in the countryside.</p>\n"
+  },
+  {
     "id": "phoebe-telimus",
     "campaign": "hb",
     "name": "Phoebe Telimus",
@@ -26,6 +35,15 @@ export const NPCS = [
     "relationship": "Ally",
     "icon": "chain-broken",
     "html": "<p>A former Isgeri army officer, Phoebe deserted during the Goblinblood Wars when she realised the military wasn't protecting citizens. In the many years since, she has done all she can to aid people in need. When she learned of Alceo's plans to start the Hellbreaker's League with Ardbert, she was the first to join them.</p>\n"
+  },
+  {
+    "id": "quoster-thistlewait",
+    "campaign": "hb",
+    "name": "Quoster Thistlewait",
+    "descriptor": "Halfling Druman Trader",
+    "relationship": "Ally",
+    "icon": "coins",
+    "html": "<p>Quoster Thistlewait is a Isgeri-based Druman merchant. Although he believes his wealth is his birthright, he understands the privilege and protection it allows him. He is happy to provide resources to what he considers a good cause, but he prefers causes that benefit him personally.</p>\n"
   },
   {
     "id": "rhokrag",
