@@ -37,6 +37,8 @@
 
 ### 3. Hellbreakers important NPCs
 
+- [x] Limit the responsive NPC grid to four cards per row and support a local `coins` icon.
+
 - [x] Add the Hellbreakers NPC card view with Rhokrag and Brakknap and derive session links from the existing session references.
 
 - [ ] Add a grid of NPC profiles with optional portraits, descriptions and affiliations from supplied player-facing content. Derive related sessions and timeline events from explicit references. Add search and affiliation filtering when the profile list warrants them.

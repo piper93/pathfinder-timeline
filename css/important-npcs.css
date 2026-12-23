@@ -11,7 +11,8 @@
 
 .npc-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr));
+  /* Four equal columns share the space left after three 1rem gaps. */
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, max(17rem, 25% - 0.75rem)), 1fr));
   gap: 1rem;
 }
 
@@ -35,6 +36,13 @@
 
 .npc-card-header > .fa {
   font-size: 1.5rem;
+}
+
+.npc-card-header > .fa-coins {
+  width: 1em;
+  height: 1em;
+  background: currentColor;
+  mask: url("../img/coins.svg") center / contain no-repeat;
 }
 
 .npc-portrait {

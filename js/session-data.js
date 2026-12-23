@@ -509,7 +509,8 @@ export const SESSIONS = [
     },
     "relatedNpcIds": [
       "ezio-gaeta",
-      "quoster-thistlewait"
+      "quoster-thistlewait",
+      "caeto-vulaunex"
     ],
     "body": [
       {

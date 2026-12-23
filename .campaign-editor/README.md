@@ -13,3 +13,7 @@ Choose a campaign and select Open timeline to browse its played and historical e
 ## Review and publish
 
 Open **Review changes** to see tracked, staged and new files in the selected Git checkout. Select a file to inspect its diff. **Commit all changes** stages and commits every listed change with your message. **Push commits** shows the destination and asks for separate confirmation. The editor uses the branch's upstream when set, otherwise the same-named branch on origin. A push updates the site only when that branch is part of the GitHub Pages deployment. Git for Windows must be on PATH and uses your existing Git identity and credentials.
+
+## NPC icons
+
+Choose a name from the [Font Awesome 4.7 icon list](https://fontawesome.com/v4/icons/) and enter it without the `fa-` prefix, for example `gavel` or `eye`. The site also provides `coins` as a custom NPC icon. A portrait takes precedence over the icon.
