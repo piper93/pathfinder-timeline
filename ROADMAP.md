@@ -70,6 +70,7 @@ Required metrics when work resumes:
 ## Local Windows Campaign Editor
 
 - [x] Add a Git review window with per-file diffs and separate user-confirmed commit and push actions.
+- [x] Offer separate Discord announcements for new sessions in active campaigns, each with its own channel webhook, timeline and latest recap links.
 
 - [x] Apply the website dark palette to the editor and give the campaign picker a colour-accented header and action grid.
 

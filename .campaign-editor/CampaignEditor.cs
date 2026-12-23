@@ -217,7 +217,8 @@ internal sealed class CampaignForm : Form
         if (archive == null) return;
         try
         {
-            using (var window = new GitReviewForm(archive)) window.ShowDialog(this);
+            using (var window = new GitReviewForm(archive, () => json.Deserialize<Campaign[]>(Run("list", null))))
+                window.ShowDialog(this);
         }
         catch (Exception error)
         {

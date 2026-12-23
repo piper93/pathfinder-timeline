@@ -115,19 +115,51 @@ internal sealed class ArchiveGit
         return Require(Run("commit", "-m", message.Trim()));
     }
 
+    internal DiscordNotice[] Announcements(string before, string after, Func<Campaign[]> catalogue)
+    {
+        try
+        {
+            var oldData = Run("show", before + ":js/session-data.js");
+            var newData = Run("show", after + ":js/session-data.js");
+            if (oldData.Code != 0 || newData.Code != 0 || oldData.Output == newData.Output) return new DiscordNotice[0];
+            // The editor loads the working catalogue. Only trust it for a matching revision.
+            if (Run("diff", "--quiet", after, "--", "js/campaign-catalogue.js",
+                "data/campaign-editor/managed-campaigns.js", "data/campaign-editor/completed-campaigns.js").Code != 0)
+                return new DiscordNotice[0];
+            return DiscordNotice.Announcements(oldData.Output, newData.Output, catalogue());
+        }
+        catch (Exception)
+        {
+            // Missing or unreadable archive data must never block a normal push.
+            return new DiscordNotice[0];
+        }
+    }
+
     internal string Push(string branch, Target target)
     {
         var current = PushTarget(Branch);
         if (Branch != branch || current == null || current.Remote != target.Remote || current.Branch != target.Branch || current.HasUpstream != target.HasUpstream)
             throw new InvalidOperationException("The branch or push destination changed. Refresh and review it again.");
-        var arguments = new List<string> { "push" };
+        var arguments = new List<string> { "push", "--porcelain" };
         if (!target.HasUpstream) arguments.Add("--set-upstream");
         arguments.Add("--");
         arguments.Add(target.Remote);
         arguments.Add("refs/heads/" + branch + ":refs/heads/" + target.Branch);
         var result = Run(arguments.ToArray());
         Require(result);
-        return (result.Output + result.Errors).Trim();
+        return BranchUpdate(result.Output, branch, target.Branch);
+    }
+
+    internal static string BranchUpdate(string output, string branch, string destination)
+    {
+        // Only count an update to this branch, ignoring up-to-date refs and followed tags.
+        foreach (string line in output.Split('\n'))
+        {
+            string[] fields = line.Split('\t');
+            if (fields.Length >= 3 && fields[1] == "refs/heads/" + branch + ":refs/heads/" + destination)
+                return fields[0] == " " || fields[0] == "*" || fields[0] == "+" ? fields[2].Trim() : null;
+        }
+        return null;
     }
 
     private static string Require(Result result)

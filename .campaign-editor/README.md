@@ -17,3 +17,11 @@ Open **Review changes** to see tracked, staged and new files in the selected Git
 ## NPC icons
 
 Choose a name from the [Font Awesome 4.7 icon list](https://fontawesome.com/v4/icons/) and enter it without the `fa-` prefix, for example `gavel` or `eye`. The site also provides `coins` as a custom NPC icon. A portrait takes precedence over the icon.
+
+## Optional Discord announcements
+
+Create a separate webhook in each active campaign’s Discord channel under **Edit Channel → Integrations → Webhooks**. In Windows, open **Edit environment variables for your account** and save each webhook URL as a user variable named `PF2E_DISCORD_WEBHOOK_<ID>`. Use the uppercase campaign ID with hyphens replaced by underscores. For Hellbreakers use `PF2E_DISCORD_WEBHOOK_HB`. The old shared variable is ignored. Keep URLs private and check the channel when copying each URL. The same IDs use the same settings across checkouts.
+
+After committing, open **Review changes** or click **Refresh**. Each **In progress** campaign with a new session beyond its previous highest number has its own unchecked notification option. Edits and backfills stay silent. Options stay hidden if the tracked destination is unavailable or local catalogue changes are uncommitted.
+
+Tick the campaigns to announce and choose **Push commits**. Check the publishing branch, campaign names and links before confirming. The editor rechecks the pushed revisions and sends one message per selected campaign linking to its timeline and latest recap. GitHub Pages may take a few minutes to update. Refreshing clears selections. Pushes outside the editor stay silent.
