@@ -5,10 +5,10 @@
 }
 
 .player-character-card {
-  display: flex;
-  gap: 0;
+  display: grid;
+  grid-template-columns: minmax(9rem, 42%) minmax(0, 1fr);
   min-width: 0;
-  align-items: flex-start;
+  align-items: stretch;
   overflow: hidden;
   border: 1px solid #657586;
   border-top: 7px solid var(--campaign-accent);
@@ -20,7 +20,7 @@
   display: flex;
   align-self: stretch;
   align-items: flex-end;
-  flex: 0 0 42%;
+  min-width: 0;
   background: #121c25;
 }
 
@@ -67,18 +67,4 @@
     grid-template-columns: minmax(0, 1fr);
   }
 
-  .player-character-frame {
-  display: flex;
-  align-self: stretch;
-  align-items: flex-end;
-  flex: 0 0 42%;
-  background: #121c25;
-}
-
-.player-character-portrait {
-  display: block;
-  width: 100%;
-  aspect-ratio: 1;
-  object-fit: contain;
-}
 }
