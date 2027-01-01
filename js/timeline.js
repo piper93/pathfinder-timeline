@@ -93,6 +93,36 @@ function getTimeline(events, calendar) {
  section.innerHTML = timeline;
 }
 
+function renderOnThisDay(events) {
+  const section = document.getElementById("on-this-day");
+  const today = new Date();
+  const month = today.getMonth() + 1;
+  const day = today.getDate();
+  const matches = events.filter(event => event.month === month && event.day === day);
+  section.hidden = matches.length === 0;
+  if (!matches.length) {
+    section.innerHTML = "";
+    return;
+  }
+
+  const rows = matches.map(event => {
+    const campaign = CAMPAIGNS.find(entry => entry.id === event.tag);
+    const colour = /^#[0-9a-f]{6}$/i.test(campaign?.colour) ? campaign.colour : "#303d49";
+    return `
+    <tr>
+      <td>${displayGolarionDate(event).year}</td>
+      <td>${event.name}</td>
+      <td class="on-this-day-campaign" style="--campaign-colour: ${colour}">${campaign?.name ?? ""}</td>
+    </tr>`;
+  }).join("");
+  section.innerHTML = `<h2>On This Day</h2>
+    <p>${MONTHS[month - 1]} ${day} in Golarion history</p>
+    <div class="on-this-day-table-wrap"><table>
+      <thead><tr><th scope="col">AR</th><th scope="col">Event</th><th scope="col">Campaign</th></tr></thead>
+      <tbody>${rows}</tbody>
+    </table></div>`;
+}
+
 function filterCharacters(tag) {
  var filteredCharacters = new Array()
    for (var character of CHARACTERS){
@@ -145,6 +175,7 @@ getCharacters(filter);
 const historyToggle = document.getElementById("show-history");
 
 function renderTimeline() {
+  if (!campaign) renderOnThisDay(campaignEvents);
   const events = historicalEvents.length && historyToggle.checked
     ? [...historicalEvents, ...campaignEvents]
     : campaignEvents;

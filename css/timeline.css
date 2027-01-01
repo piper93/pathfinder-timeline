@@ -8,6 +8,34 @@ body {
   background: #25303B;
 }
 
+.on-this-day {
+  width: min(80%, 900px);
+  margin: 30px auto 0;
+  padding: 1.25rem 1.5rem;
+  box-sizing: border-box;
+  color: #f5f6fa;
+  background: #303d49;
+  border: 1px solid rgba(255,255,255,0.16);
+  border-radius: 10px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.25);
+}
+
+.on-this-day h2 { margin: 0 0 .25rem; font-size: 1.2rem; }
+.on-this-day p { margin: 0 0 .75rem; color: #c0cbd5; }
+.on-this-day-table-wrap { overflow-x: auto; }
+.on-this-day table { width: 100%; border-collapse: collapse; text-align: left; }
+.on-this-day th, .on-this-day td { padding: .55rem .65rem; border-top: 1px solid rgba(255,255,255,0.12); }
+.on-this-day th { color: #c0cbd5; font-size: .8rem; }
+.on-this-day td.on-this-day-campaign {
+  color: #fff;
+  font-weight: 700;
+  background: linear-gradient(rgba(20, 27, 34, .48), rgba(20, 27, 34, .48)), var(--campaign-colour);
+}
+
+@media (max-width: 800px) {
+  .on-this-day { width: calc(100% - 2rem); margin-top: 1rem; padding: 1rem; }
+}
+
 section#timeline {
   width: 80%;
   margin: 30px auto;
