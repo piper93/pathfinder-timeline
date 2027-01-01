@@ -98,7 +98,7 @@ function renderOnThisDay(events) {
   const today = new Date();
   const month = today.getMonth() + 1;
   const day = today.getDate();
-  const matches = events.filter(event => event.month === month && event.day === day);
+  const matches = events.filter(event => Number(event.month) === month && Number(event.day) === day);
   section.hidden = matches.length === 0;
   if (!matches.length) {
     section.innerHTML = "";
@@ -107,16 +107,15 @@ function renderOnThisDay(events) {
 
   const rows = matches.map(event => {
     const campaign = CAMPAIGNS.find(entry => entry.id === event.tag);
-    const colour = /^#[0-9a-f]{6}$/i.test(campaign?.colour) ? campaign.colour : "#303d49";
+    const colour = campaign?.colour ?? `var(--${event.tag}, #a0aab4)`;
     return `
     <tr>
       <td>${displayGolarionDate(event).year}</td>
       <td>${event.name}</td>
-      <td class="on-this-day-campaign" style="--campaign-colour: ${colour}">${campaign?.name ?? ""}</td>
+      <td><span class="on-this-day-campaign"><span class="on-this-day-campaign-swatch" style="--campaign-colour: ${colour}" aria-hidden="true"></span>${campaign?.name ?? ""}</span></td>
     </tr>`;
   }).join("");
   section.innerHTML = `<h2>On This Day</h2>
-    <p>${MONTHS[month - 1]} ${day} in Golarion history</p>
     <div class="on-this-day-table-wrap"><table>
       <thead><tr><th scope="col">AR</th><th scope="col">Event</th><th scope="col">Campaign</th></tr></thead>
       <tbody>${rows}</tbody>
